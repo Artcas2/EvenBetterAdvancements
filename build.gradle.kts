@@ -11,9 +11,6 @@ plugins {
 // gradle.properties
 val curseHomepageLink: String by extra
 val curseProjectId: String by extra
-val forgeVersion: String by extra
-val forgeVersionRange: String by extra
-val loaderVersionRange: String by extra
 val neoforgeVersion: String by extra
 val neoforgeVersionRange: String by extra
 val neoforgeLoaderVersionRange: String by extra
@@ -98,14 +95,12 @@ subprojects {
             // this will ensure that this task is redone when the versions change.
             inputs.property("version", version)
 
-            filesMatching(listOf("META-INF/mods.toml", "META-INF/neoforge.mods.toml", "pack.mcmeta", "fabric.mod.json")) {
+            filesMatching(listOf("META-INF/neoforge.mods.toml", "pack.mcmeta", "fabric.mod.json")) {
                 expand(mapOf(
                         "modId" to modId,
                         "modName" to modName,
                         "version" to version,
                         "minecraftVersionRange" to minecraftVersionRange,
-                        "forgeVersionRange" to forgeVersionRange,
-                        "loaderVersionRange" to loaderVersionRange,
                         "neoforgeVersionRange" to neoforgeVersionRange,
                         "neoforgeLoaderVersionRange" to neoforgeLoaderVersionRange,
                         "githubUrl" to githubUrl,
@@ -141,7 +136,7 @@ subprojects {
                 runDir = "run/server"
             }
 
-            // "main" matches the default Forge & NeoForge mod's name
+            // "main" matches the default NeoForge mod's name
             with(mods.maybeCreate("main")) {
                 fun Project.sourceSets() = extensions.getByName<SourceSetContainer>("sourceSets")
                 sourceSet(sourceSets().getByName("main"))
