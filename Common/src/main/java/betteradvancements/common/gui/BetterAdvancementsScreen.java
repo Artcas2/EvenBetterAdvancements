@@ -656,7 +656,7 @@ public class BetterAdvancementsScreen extends Screen implements ClientAdvancemen
             this.selectedTab.storeScroll();
         }
 
-        if (this.searchRoot != null && advancement.equals(this.searchRoot.holder())) {
+        if (advancement != null && this.searchRoot != null && advancement.equals(this.searchRoot.holder())) {
             this.selectedTab = this.searchResultsTab;
             return;
         }
