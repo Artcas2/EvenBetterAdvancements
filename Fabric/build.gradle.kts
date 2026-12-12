@@ -19,11 +19,6 @@ val modId: String by extra
 val modFileName: String by extra
 val modJavaVersion: String by extra
 
-val baseArchivesName = "${modFileName}-Fabric-${minecraftVersion}"
-base {
-	archivesName.set(baseArchivesName)
-}
-
 architectury {
 	// Create the IDE launch configurations for this subproject.
 	platformSetupLoomIde()
