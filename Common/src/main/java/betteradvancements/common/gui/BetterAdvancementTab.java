@@ -9,7 +9,7 @@ import net.minecraft.advancements.AdvancementNode;
 import net.minecraft.advancements.DisplayInfo;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
 import net.minecraft.core.ClientAsset;
 import net.minecraft.network.chat.Component;
@@ -104,9 +104,9 @@ public class BetterAdvancementTab {
         for (; k <= 1 + width / 16; k++) {
             int l = -1;
             for (;l <= height / 16; l++) {
-                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, resourcelocation, i + 16 * k, j + 16 * l, 0.0F, 0.0F, 16, 16, 16, 16);
+                guiGraphics.blit(GuiPipeline.TEXTURED, resourcelocation, i + 16 * k, j + 16 * l, 0.0F, 0.0F, 16, 16, 16, 16);
             }
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, resourcelocation, i + 16 * k, j + 16 * l, 0.0F, 0.0F, 16, height % 16, 16, 16);
+            guiGraphics.blit(GuiPipeline.TEXTURED, resourcelocation, i + 16 * k, j + 16 * l, 0.0F, 0.0F, 16, height % 16, 16, 16);
         }
 
         guiGraphics.pose().scale(zoom, zoom);
@@ -137,9 +137,9 @@ public class BetterAdvancementTab {
         }
 
         if (doFade && hovering) {
-            this.fade = Mth.clamp(this.fade + 0.02F, 0.0F, 0.3F);
+            this.fade = Math.clamp(this.fade + 0.02F, 0.0F, 0.3F);
         } else {
-            this.fade = Mth.clamp(this.fade - 0.04F, 0.0F, 1.0F);
+            this.fade = Math.clamp(this.fade - 0.04F, 0.0F, 1.0F);
         }
     }
 
@@ -164,11 +164,11 @@ public class BetterAdvancementTab {
 
     public void scroll(double scrollX, double scrollY, int width, int height) {
         if (this.maxX - this.minX > width) {
-            this.scrollX = (int)Math.round(Mth.clamp(this.scrollX + scrollX, -(this.maxX - width), -this.minX));
+            this.scrollX = (int)Math.round(Math.clamp(this.scrollX + scrollX, -(this.maxX - width), -this.minX));
         }
 
         if (this.maxY - this.minY > height) {
-            this.scrollY = (int)Math.round(Mth.clamp(this.scrollY + scrollY, -(this.maxY - height), -this.minY));
+            this.scrollY = (int)Math.round(Math.clamp(this.scrollY + scrollY, -(this.maxY - height), -this.minY));
         }
     }
 
@@ -224,11 +224,11 @@ public class BetterAdvancementTab {
             this.scrollY = scroll.getSecond();
 
             if (this.maxX - this.minX > width) {
-                this.scrollX = Mth.clamp(this.scrollX, -(this.maxX - width), -this.minX);
+                this.scrollX = Math.clamp(this.scrollX, -(this.maxX - width), -this.minX);
             }
 
             if (this.maxY - this.minY > height) {
-                this.scrollY = Mth.clamp(this.scrollY, -(this.maxY - height), -this.minY);
+                this.scrollY = Math.clamp(this.scrollY, -(this.maxY - height), -this.minY);
             }
         }
     }

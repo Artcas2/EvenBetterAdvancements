@@ -18,11 +18,6 @@ val modJavaVersion: String by extra
 val mappingsParchmentMinecraftVersion: String by extra
 val mappingsParchmentVersion: String by extra
 
-val baseArchivesName = "${modFileName}-NeoForge-${minecraftVersion}"
-base {
-    archivesName.set(baseArchivesName)
-}
-
 architectury {
     // Create the IDE launch configurations for this subproject.
     platformSetupLoomIde()

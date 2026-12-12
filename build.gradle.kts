@@ -13,7 +13,6 @@ val curseHomepageLink: String by extra
 val curseProjectId: String by extra
 val neoforgeVersion: String by extra
 val neoforgeVersionRange: String by extra
-val neoforgeLoaderVersionRange: String by extra
 val githubUrl: String by extra
 val mappingsChannel: String by extra
 val mappingsVersion: String by extra
@@ -37,9 +36,9 @@ architectury {
 //adds the build number to the end of the version string if on a build server
 var buildNumber: String? = System.getenv("GITHUB_RUN_NUMBER")
 
-buildNumber = if (buildNumber == null) "" else "+build.${buildNumber}"
+buildNumber = if (buildNumber == null) "" else ".build.${buildNumber}"
 
-version = "${specificationVersion}${buildNumber}"
+version = "${specificationVersion}+${minecraftVersion}${buildNumber}"
 group = modGroup
 base {
     archivesName.set(modFileName)
@@ -51,7 +50,11 @@ subprojects {
     apply(plugin = "dev.architectury.loom-no-remap")
     apply(plugin = "architectury-plugin")
 
-    version = rootProject.version
+    version = "${specificationVersion}+${minecraftVersion}${buildNumber}"
+    val baseArchivesName = "${modFileName}-${project.name.lowercase()}"
+    base {
+        archivesName.set(baseArchivesName)
+    }
 
     // Set Java version.
     extensions.configure<JavaPluginExtension> {
@@ -102,7 +105,6 @@ subprojects {
                         "version" to version,
                         "minecraftVersionRange" to minecraftVersionRange,
                         "neoforgeVersionRange" to neoforgeVersionRange,
-                        "neoforgeLoaderVersionRange" to neoforgeLoaderVersionRange,
                         "githubUrl" to githubUrl,
                         "curseHomepageLink" to curseHomepageLink,
                         "modAuthor" to modAuthor,

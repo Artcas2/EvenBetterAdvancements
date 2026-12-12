@@ -14,7 +14,7 @@ import org.joml.Matrix3x2fStack;
 public class CriteriaOverlay {
     public static float scale = 0f;
 
-    public static void extractRenderState(@NotNull GuiGraphicsExtractor graphics, @NotNull DeltaTracker ignoredDeltaTracker) {
+    public static void extractRenderState(@NotNull GuiGraphicsExtractor graphics) {
         if (scale == 0f) {
             return;
         }
